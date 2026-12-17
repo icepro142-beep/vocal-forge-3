@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.22)
+project(MusicVocalForge VERSION 0.2.0)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+include(FetchContent)
+FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.8 GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(JUCE)
+juce_add_plugin(VocalForge
+  COMPANY_NAME "MUSIC" PLUGIN_MANUFACTURER_CODE Musc PLUGIN_CODE Vfrg
+  FORMATS VST3 PRODUCT_NAME "MUSIC Vocal Forge" IS_SYNTH FALSE NEEDS_MIDI_INPUT FALSE
+  COPY_PLUGIN_AFTER_BUILD FALSE VST3_CATEGORIES Fx)
+target_sources(VocalForge PRIVATE Source/PluginProcessor.cpp)
+target_compile_definitions(VocalForge PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0)
+if(MSVC)
+  target_compile_options(VocalForge PRIVATE /utf-8)
+endif()
+target_link_libraries(VocalForge PRIVATE juce::juce_audio_processors juce::juce_dsp PUBLIC juce::juce_recommended_config_flags)
+if(VF_TEST)
+  juce_add_console_app(VFTest PRODUCT_NAME VFTest)
+  target_sources(VFTest PRIVATE Test/test.cpp Source/PluginProcessor.cpp)
+  target_compile_definitions(VFTest PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_USE_FREETYPE=1 JUCE_MODAL_LOOPS_PERMITTED=1)
+  target_link_libraries(VFTest PRIVATE juce::juce_audio_processors juce::juce_dsp juce::juce_recommended_config_flags)
+endif()
