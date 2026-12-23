@@ -1,17 +1,22 @@
-MUSIC VOCAL FORGE v0.2 — VST3-плагин для FL Studio (Windows)
+MUSIC VOCAL FORGE v0.3 — VST3-плагин для FL Studio (Windows)
 
-ОБНОВЛЕНИЕ УЖЕ СОЗДАННОГО РЕПОЗИТОРИЯ НА GITHUB
-1. Распакуйте архив. Откройте свой репозиторий на github.com → Add file → Upload files.
+ОБНОВЛЕНИЕ РЕПОЗИТОРИЯ НА GITHUB
+1. Распакуйте архив. Откройте репозиторий на github.com → Add file → Upload files.
 2. Перетащите ТО, ЧТО ЛЕЖИТ ВНУТРИ распакованной папки (CMakeLists.txt, Source, Test, .github, installer.iss, README_RU.txt), а не саму папку.
-   Файлы с теми же именами заменятся новыми. Нажмите Commit changes.
+   Папка Source теперь содержит подпапку third_party (библиотека сдвига высоты, лицензия MIT): загрузите её тоже.
+   Файлы с теми же именами заменятся. Нажмите Commit changes.
 3. Вкладка Actions: сборка стартует сама (10-15 минут). Дождитесь зелёной галочки.
-4. Откройте сборку → внизу Artifacts → MUSIC-Vocal-Forge-Installer → внутри MUSIC-Vocal-Forge-Setup.exe. Запустите (установщик ставит плагин в C:\Program Files\Common Files\VST3).
-   Запасной вариант: артефакт MUSIC-Vocal-Forge-VST3-folder → папку «MUSIC Vocal Forge.vst3» скопировать в C:\Program Files\Common Files\VST3
-5. Закройте FL Studio, затем: Options → Manage plugins → Find installed plugins (старую версию плагина установщик заменит).
+4. Откройте сборку → внизу Artifacts → MUSIC-Vocal-Forge-Installer → MUSIC-Vocal-Forge-Setup.exe.
+   Запасной вариант: артефакт MUSIC-Vocal-Forge-VST3-folder → папку «MUSIC Vocal Forge.vst3» в C:\Program Files\Common Files\VST3
+5. Закройте FL Studio. Options → Manage plugins → Find installed plugins.
 
 ТРЕБОВАНИЯ: FL Studio с поддержкой VST3 (рекомендуется 20.8 и новее), Windows 10/11 64-bit, ~100 МБ свободного места на диске C:.
 
-ЧТО НОВОГО В 0.2
-Исправлены пресеты и ручки; список пресетов в шапке; дисторшн; авто-сведение; вкладка «Голос» (новый анализ пола и регистра);
-вырез бита под вокал (режим «БИТ»); выравнивание дубля по лиду; новый калькулятор (Valhalla Delay / VintageVerb);
-плавные анимации и переливающийся зелёный фон; значения ручек с точностью до сотых.
+ЧТО НОВОГО В 0.3
+Автотюн и питч-коррекция (тональность, лад, ноты, пресеты); дабл выравнивается по лиду без записи; связь каналов (вырез бита без маршрутизации);
+мастеринг (LUFS, лимитер); авто-сведение по полному анализу голоса; роли лид / дабл / бэк; реверб нового типа; ещё 6 стилей;
+тёмная тема, ввод значений кликом по ручке; вкладка «Калькулятор» перед «Помощью».
+
+ЛИЦЕНЗИИ
+Плагин написан на JUCE (AGPLv3 или коммерческая лицензия JUCE). Если вы планируете распространять плагин, учтите условия JUCE.
+Сдвиг высоты: Signalsmith Stretch (MIT), файлы лицензий лежат в Source/third_party/signalsmith.
